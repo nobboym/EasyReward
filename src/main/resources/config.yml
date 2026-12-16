@@ -1,0 +1,220 @@
+# ============================================================================
+#                               EasyReward 1.3.0
+# ============================================================================
+# This is the main EasyReward settings file.
+#
+# HOW TO EDIT:
+# - Use spaces only. Do NOT use tabs.
+# - Use /reward reload after saving this file.
+# - Text supports Minecraft colour codes, for example: '&6Gold text'.
+# - A material must be a Bukkit material name, for example: DIAMOND, CHEST,
+#   YELLOW_STAINED_GLASS_PANE. See: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html
+# - A GUI slot starts at 0 in the top-left corner. A 27-slot menu uses 0-26.
+# ============================================================================
+
+storage:
+  # Choose where player data is stored.
+  # sqlite = best for one Minecraft server.
+  # mysql  = required when multiple lobbies must share reward progress.
+  type: sqlite
+
+  # SQLITE ONLY: Name of the database file inside plugins/EasyReward/.
+  # Leave this as easyreward.db unless you have a reason to change it.
+  sqlite-file: easyreward.db
+
+  # DATABASE TABLE PREFIX:
+  # Write a unique prefix here if several servers/plugins use the same MySQL database.
+  # Example: lobby_rewards_ creates lobby_rewards_players, lobby_rewards_daily_claims, etc.
+  # Only use letters, numbers, and underscores. Do not use spaces or symbols.
+  table-prefix: easyreward_
+
+  mysql:
+    # MYSQL ONLY: Write your database host/IP here.
+    # Example for a database on the same machine: localhost
+    host: localhost
+
+    # MYSQL ONLY: Write your MySQL port here. Usually this is 3306.
+    port: 3306
+
+    # MYSQL ONLY: Write the exact database name you created in MySQL.
+    database: easyreward
+
+    # MYSQL ONLY: Write your MySQL username here.
+    username: ''
+
+    # MYSQL ONLY: Write your MySQL password between the quotes.
+    # Example: password: 'MySecretPassword'
+    # If your MySQL account has NO password, leave it exactly like this: password: ''
+    password: ''
+
+daily:
+  # DAILY REWARD COUNT:
+  # Write 7 for a seven-day system, 14 for fourteen days, or 30 for thirty days.
+  # Write -1 to automatically use every numbered reward in rewards.yml.
+  # Make sure rewards.yml contains every day from 1 through this number.
+  max-days: 7
+
+  # DAILY CLAIM COOLDOWN:
+  # Write how many HOURS a player waits after claiming before the next day unlocks.
+  # Example: 24 = one day. Example: 12 = twelve hours.
+  cooldown-hours: 24
+
+  # STREAK RESET TIME:
+  # Write how many HOURS a player can stay away before their streak returns to Day 1.
+  # Example: 48 means missing two full days resets the streak.
+  reset-offline-hours: 48
+
+  # Write true to open the EasyReward main menu when a player joins.
+  # Write false to only open it when the player uses /reward.
+  auto-open-on-join: false
+
+  # Write true to automatically claim an available daily reward when a player joins.
+  # Keep false if you want players to press the reward themselves.
+  auto-claim: false
+
+gui:
+  # Every menu below has a title, size, filler, and editable buttons/state items.
+  # Valid menu sizes: 9, 18, 27, 36, 45, 54.
+  # Set filler.slots to [-1] to fill EVERY still-empty menu slot.
+  # Or choose specific filler slots, for example: [0, 1, 7, 8].
+
+  main:
+    # Write the title players see at the top of the /reward menu.
+    title: '&8EasyReward'
+    # Write the inventory size. Must be a multiple of 9 from 9 to 54.
+    size: 27
+    filler:
+      # Write false to remove filler items from this menu.
+      enabled: true
+      # Write -1 to put this item in every empty slot.
+      slots: [-1]
+      # Write the Bukkit material for the filler item.
+      material: YELLOW_STAINED_GLASS_PANE
+      # Write the filler item name. A single space creates a blank name.
+      name: ' '
+      # Write one line per lore line. Keep [] for no lore.
+      lore: []
+      # Write an amount from 1 to 64.
+      amount: 1
+      # Write true to add enchantment glint without an enchantment.
+      glow: false
+      # Write 0 for no custom model data, or your resource-pack model number.
+      custom-model-data: 0
+    items:
+      daily:
+        # Write the slot that opens Daily Rewards.
+        slot: 11
+        material: CHEST
+        name: '&aDaily Rewards'
+        lore: ['&7Open daily rewards.']
+      rank:
+        # Write the slot that opens Rank Rewards.
+        slot: 15
+        material: NETHER_STAR
+        name: '&dRank Rewards'
+        lore: ['&7Open rank rewards.']
+      statistics:
+        # This is a display-only button. It does not run a command when clicked.
+        slot: 13
+        material: PAPER
+        name: '&bStatistics'
+        lore: ['&7Streak: &f%streak%', '&7Last claim: &f%last_claim%']
+
+  daily:
+    # Write the title players see in the Daily Rewards menu.
+    title: '&8Daily Rewards'
+    size: 27
+    filler:
+      enabled: true
+      slots: [-1]
+      material: YELLOW_STAINED_GLASS_PANE
+      name: ' '
+      lore: []
+    states:
+      # These state items control how EVERY daily reward looks.
+      # Available means the player can claim it now.
+      available:
+        material: LIME_WOOL
+        name: '%reward_name%'
+        lore: ['&aAvailable', '&7Click to claim!']
+        # Write true to use the material in rewards.yml instead of the material above.
+        use-reward-icon: false
+        glow: true
+        # Write true to add the reward's own lore from rewards.yml underneath this lore.
+        append-reward-lore: true
+      # Claimed means this day was already claimed in the current streak.
+      claimed: { material: BARRIER, name: '%reward_name%', lore: ['&aClaimed'], append-reward-lore: true }
+      # Locked means the player must claim an earlier day first.
+      locked:
+        # %reward_material% shows the real prize icon even while locked.
+        # Change this to GRAY_STAINED_GLASS_PANE if you want to hide the reward icon.
+        material: '%reward_material%'
+        name: '%reward_name%'
+        lore: ['&7Locked', '&8Come back tomorrow!']
+        append-reward-lore: true
+        click-feedback:
+          # Write a Bukkit sound played when a locked reward is clicked.
+          sound: BLOCK_NOTE_BLOCK_BASS
+          # Volume and pitch normally use values from 0.0 to 2.0.
+          volume: 0.8
+          pitch: 0.7
+          # Write how many ticks the flash item stays visible. 20 ticks = 1 second.
+          ticks: 12
+          flash-item:
+            material: RED_STAINED_GLASS_PANE
+            name: '&cLocked!'
+            lore: ['&7You cannot claim this yet.']
+      # Cooldown means the previous reward was claimed but the wait has not finished.
+      cooldown: { material: CLOCK, name: '%reward_name%', lore: ['&eCooldown', '&7Next reward in: &f%cooldown%'], append-reward-lore: true }
+
+  rank:
+    title: '&8Rank Rewards'
+    size: 27
+    filler: { enabled: true, slots: [-1], material: YELLOW_STAINED_GLASS_PANE, name: ' ', lore: [] }
+    states:
+      # %reward_material% and %reward_name% use the matching reward in rewards.yml.
+      available: { material: '%reward_material%', name: '%reward_name%', lore: ['&aAvailable', '&7Click to claim!'], glow: true, append-reward-lore: true }
+      claimed: { material: BARRIER, name: '%reward_name%', lore: ['&aClaimed'], append-reward-lore: true }
+      locked: { material: '%reward_material%', name: '%reward_name%', lore: ['&cNo permission'], append-reward-lore: true }
+      cooldown: { material: CLOCK, name: '%reward_name%', lore: ['&eCooldown', '&7Available in: &f%cooldown%'], append-reward-lore: true }
+
+# ============================================================================
+# ACTION GUIDE - Write these under actions: in rewards.yml
+# ============================================================================
+# [MESSAGE] &aText                  Send a chat message to the claiming player.
+# [BROADCAST] &6Text                Send a chat message to all online players.
+# [ACTIONBAR] &eText                Show text above the player's hotbar.
+# [TITLE] Title;Subtitle;10;40;10   Show title; numbers are fade-in/stay/fade-out ticks.
+# [SOUND] ENTITY_PLAYER_LEVELUP     Play a Bukkit sound to the claiming player.
+# [COMMAND] spawn                   Make the player run a command.
+# [CONSOLE] give %player% diamond 1 Make the server console run a command.
+# [ITEM] DIAMOND 3                  Give a material and amount to the player.
+# [EXP] 25                          Give 25 experience points.
+# [MONEY] 100                       Give money; Vault and an economy plugin are required.
+# [GAMEMODE] CREATIVE               Set game mode: SURVIVAL, CREATIVE, ADVENTURE, SPECTATOR.
+# [HEAL]                            Restore the player's health.
+# [HUNGER]                          Restore the player's food and saturation.
+# [CLEAR]                           Remove everything from the player's inventory.
+# [CLOSE]                           Close the reward inventory.
+# [FIREWORK]                        Play the built-in celebration effect.
+# [WAIT] 20                         Wait 20 ticks (one second), then continue actions.
+#
+# ACTION PLACEHOLDERS:
+# %player% / %player_name% = name, %uuid% = UUID, %world% = world name,
+# %server% = server name, %streak% = current streak, %next_reward% = next day,
+# %reward_day% = claimed daily day, %rank% = claimed rank, %cooldown% = time left.
+# %cooldown_discount% = the best matching rank's daily cooldown discount, for example 20%.
+# %rewarddust% = configured base Dust for this daily reward.
+# %rewarddustextra% = extra Dust supplied by the player's rank benefit.
+# %rewarddust_total% = base Dust + extra Dust; normally use this in a give command.
+# %rewarddust_bonus_percent% = the player's best matching Dust bonus, for example 20%.
+#
+# RANK DAILY BENEFITS:
+# Configure these inside a rank in rewards.yml, not here. Example:
+# daily-benefits:
+#   cooldown-discount-percent: 20
+#   dust-bonus-percent: 20
+#   priority: 30
+# The highest-priority rank the player has is used. This prevents VIP + MVP +
+# Supreme percentages from accidentally stacking into an overpowered value.
+# ============================================================================

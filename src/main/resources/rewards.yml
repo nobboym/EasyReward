@@ -1,0 +1,32 @@
+daily:
+  rewards:
+    # dust is a number only: use it with %rewarddust%, %rewarddustextra%, or
+    # %rewarddust_total% inside an action such as a MysteryDust console command.
+    '1': { material: GREEN_WOOL, name: '&aDay 1', slot: 10, dust: 20, actions: ['[CONSOLE] mysterydust add %player% %rewarddust_total%', '[MESSAGE] &aYou received %rewarddust_total% Dust! &7(Base: %rewarddust%, Bonus: %rewarddustextra%)'] }
+    '2': { material: LIME_WOOL, name: '&aDay 2', slot: 11, actions: ['[EXP] 5', '[SOUND] ENTITY_PLAYER_LEVELUP'] }
+    '3': { material: YELLOW_WOOL, name: '&eDay 3', slot: 12, actions: ['[CONSOLE] mysterydust add %player% 50', '[TITLE] &6Daily Reward;&eDay 3;10;40;10'] }
+    '4': { material: ORANGE_WOOL, name: '&6Day 4', slot: 13, actions: ['[MESSAGE] &aReward claimed'] }
+    '5': { material: RED_WOOL, name: '&cDay 5', slot: 14, actions: ['[ITEM] DIAMOND 1'] }
+    '6': { material: PURPLE_WOOL, name: '&dDay 6', slot: 15, actions: ['[EXP] 15'] }
+    '7': { material: LIGHT_BLUE_WOOL, name: '&bDay 7', slot: 16, actions: ['[FIREWORK]', '[MESSAGE] &bWeekly streak complete!'] }
+rank:
+  rewards:
+    Default: { permission: 'EasyReward.RankReward.Default', material: IRON_INGOT, name: '&fDefault', slot: 10, cooldown-hours: 24, actions: ['[MESSAGE] &aDefault reward claimed.'] }
+    VIP: { permission: 'EasyReward.RankReward.VIP', material: GOLD_INGOT, name: '&6VIP', slot: 12, cooldown-hours: 24, actions: ['[EXP] 10'] }
+    MVP: { permission: 'EasyReward.RankReward.MVP', material: DIAMOND, name: '&bMVP', slot: 14, cooldown-hours: 24, actions: ['[ITEM] DIAMOND 2'] }
+    Supreme:
+      permission: 'EasyReward.RankReward.Supreme'
+      material: NETHER_STAR
+      name: '&dSupreme'
+      slot: 16
+      cooldown-hours: 24
+      # DAILY BENEFITS only affect Daily Rewards. The rank with the highest
+      # priority is used; benefits do not stack. Set either percent to 0 to disable it.
+      daily-benefits:
+        # 20 means a 24-hour daily cooldown becomes 19 hours 12 minutes.
+        cooldown-discount-percent: 20
+        # 20 means a 20-Dust reward gives 4 bonus Dust: 24 total Dust.
+        dust-bonus-percent: 20
+        # Increase this number for stronger ranks, for example VIP 10, MVP 20, Supreme 30.
+        priority: 30
+      actions: ['[CONSOLE] mysterydust add %player% 50', '[SOUND] ENTITY_PLAYER_LEVELUP']

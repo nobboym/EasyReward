@@ -1,0 +1,35 @@
+# src/main/resources/plugin.yml
+name: EasyReward
+version: '1.3.1'
+author: nob_boy
+main: EasyReward
+api-version: "1.21"
+
+commands:
+  reward:
+    description: EasyReward main command
+    usage: /reward
+
+permissions:
+  EasyReward.admin:
+    default: op
+  EasyReward.reload:
+    default: op
+  EasyReward.open:
+    default: true
+  EasyReward.open.others:
+    default: op
+  EasyReward.edit:
+    default: op
+  EasyReward.reset:
+    default: op
+  EasyReward.streak:
+    default: op
+  EasyReward.give:
+    default: op
+  EasyReward.forceclaim:
+    default: op
+  EasyReward.rank.*:
+    default: false
+  EasyReward.bypass.cooldown:
+    default: op
